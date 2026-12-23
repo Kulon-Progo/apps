@@ -27,7 +27,10 @@
   var BARU = "https://dinkes-kulonprogo.github.io/eportal-pkm-panjatan1/pendaftaranonline/";
   // lepas service worker / cache PWA lama supaya HP yang pernah "pasang ke layar utama" ikut pindah
   try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); }); } catch (e) {}
-  location.replace(BARU + (location.search || "") + (location.hash || ""));
+  // Tautan berparameter (mis. ?p=loket = Panel petugas) langsung ke web app, karena halaman baru tidak meneruskan parameter.
+  var APP = "https://script.google.com/a/~/macros/s/AKfycbzcaa1Hn5J359JvIy4lZJI9eQQsbjSIl8n6e4WLhcKnqVn_6uYa-E7SMXLm90CVLaLmkQ/exec";
+  var q = location.search || "";
+  location.replace(q.length > 1 ? APP + q : BARU + (location.hash || ""));
 })();
 </script>
 <meta http-equiv="refresh" content="2;url=https://dinkes-kulonprogo.github.io/eportal-pkm-panjatan1/pendaftaranonline/">
